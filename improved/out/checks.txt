@@ -1,0 +1,41 @@
+NINE SCENARIOS: years from 20 to 100 percent of tasks, and year of 100 percent (within 4 percent or one step of 0.1)
+FAILED Very short timelines Conservative  ours  16.2, report  17.0;   2048.4, report 2049.5
+passed Very short timelines Best guess    ours   2.8, report   2.9;   2031.9, report 2032.1
+passed Very short timelines Aggressive    ours   0.2, report   0.2;   2028.6, report 2028.6
+passed Med timelines        Conservative  ours  27.5, report  27.0;   2065.8, report 2065.5
+FAILED Med timelines        Best guess    ours   5.3, report   5.0;   2044.2, report 2044.2
+passed Med timelines        Aggressive    ours   0.4, report   0.4;   2037.0, report 2037.0
+passed Very long timelines  Conservative  ours  50.2, report  49.5;   2108.4, report 2108.1
+passed Very long timelines  Best guess    ours  16.0, report  15.7;   2072.1, report 2072.1
+passed Very long timelines  Aggressive    ours   0.9, report   0.9;   2052.4, report 2053.5
+7 of 9 pass
+
+MAIN NUMBER: median years from 20 to 100 percent of cognitive tasks, when 100 percent comes before 2100
+FAILED ours 3.400, report 2.9 (must round to it)
+       medians of the five batches of 10,000: 3.50, 3.40, 3.50, 3.40, 3.40; simulation error of the pooled median 0.050
+       simulation error of a median of one batch: 0.111
+       with the first reading of the rule for drawing again (reading A of log/frozen.txt): 3.600
+       median gap in training requirements after drawing again: 3.41 orders of magnitude (summary page 3.3; Part 2, p. 53, about 3.5); draws left out: 362 of 50,000
+       quantile 0.01: years in goods 0.4 (report 0.3), in R&D 1.1 (0.9), year of 100 percent 2027.0 (2025.7)
+       quantile 0.10: years in goods 1.0 (report 0.8), in R&D 1.9 (1.6), year of 100 percent 2030.7 (2029.6)
+       quantile 0.20: years in goods 1.5 (report 1.2), in R&D 2.6 (2.2), year of 100 percent 2033.5 (2032.7)
+       quantile 0.50: years in goods 3.4 (report 2.9), in R&D 4.8 (4.3), year of 100 percent 2042.6 (2043.3)
+       quantile 0.80: years in goods 7.9 (report 7.6), in R&D 9.8 (9.6), year of 100 percent 2066.4 (2070.3)
+       quantile 0.90: years in goods 12.4 (report 12.5), in R&D 14.8 (14.6), year of 100 percent >= 2100 (>= 2100)
+       quantile 0.99: years in goods 28.2 (report 28.0), in R&D 31.8 (30.7), year of 100 percent >= 2100 (>= 2100)
+
+FAILED second Monte Carlo (aggressive distribution of requirements), one batch: ours 2.500, report 1.7
+
+WRONG VERSIONS: must fall outside 2.85 to 2.95, and must move our own median
+passed gap in requirements at its best guess, no drawing again 3.800 (ours 3.500)
+FAILED rank correlations read in raw values                    3.300 (ours 3.500)
+passed no trade-off between training and runtime               3.900 (ours 3.500)
+passed AI does no work in the model                            10.100 (ours 3.500)
+
+OTHER CHOICES, first batch (ours 3.500)
+       step of 0.05 years                                 3.400
+       40 tasks                                           3.400
+       200 tasks                                          3.500
+       penalty for parallel work on each input            3.400
+       experiments run on the compute of software R&D     3.300
+       no productivity growth in R&D                      3.600

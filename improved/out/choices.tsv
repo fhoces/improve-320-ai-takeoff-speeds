@@ -1,0 +1,12 @@
+choice	taken	place in the report	effect on the main number (first batch: 3.50)
+Rule for drawing the inputs again	in 2022 at most 1 percent of goods tasks and 5 percent of R&D tasks have a training requirement, divided by the largest trade-off, within the largest run	summary page; Part 2, p. 52	the first reading (training and runtime compute both enough) gives 3.60 in place of 3.40 over the five batches
+Direction of the rank correlations	from conservative to aggressive, not in the raw values	Part 2, p. 51	raw values: 3.30
+Spread of a parameter with three values	half the weight log-uniform below the best guess, half above	summary page; Part 2, p. 50	log-odds scale for the parameters marked as fractions, run after the result was seen: 3.40
+Correlation of the draws	normal copula from the printed rank correlations, negative eigenvalues set to 0	not stated	not varied
+AGI training requirement	printed cumulative distribution, straight lines between its points	parameter sheet	not varied
+Step and number of tasks	0.1 years, 100 tasks	old spreadsheet and description page	0.05 years: 3.40; 40 tasks: 3.40; 200 tasks: 3.50
+Penalty for parallel work	on the output of the production function of R&D	parameter sheet; Part 1, p. 79 puts it on each input	on each input: 3.40
+Compute for software experiments	the whole stock of computing power	Part 1, p. 58	only the compute of software R&D: 3.30
+Productivity growth	multiplies goods and R&D	description page	goods only: 3.60
+When a task counts as automated	AI is capable enough, and enough copies can run to replace every worker who does the tasks	glossary of the report	part of the model
+Condition	100 percent before 2100	reports page	as printed

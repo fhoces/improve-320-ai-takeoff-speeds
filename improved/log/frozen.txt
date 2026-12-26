@@ -1,0 +1,84 @@
+FROZEN CHOICES. Study: "What a compute-centric framework says about AI takeoff speeds" (Tom Davidson, 27 June 2023)
+Written before any code of ours existed and before any result of ours was seen.
+
+ALREADY SEEN BY THE BUILDER WHEN THIS WAS WRITTEN
+- The published results: both Monte Carlo quantile tables, the table of the nine scenarios (all years and durations), the table with
+  and without AI automation (Part 1, p. 84), the walk through of the best-guess scenario (Part 2, p. 30-31).
+- On the reports page there is also a table of the model state at four moments of each scenario ("summaries"). Its existence was seen, not its values.
+- The public repository of the implementers was NOT opened, nor the program files of the website.
+
+MAIN NUMBER
+Median (50th percentile) over the Monte Carlo runs of the years from "AI can readily automate 20% of cognitive tasks" to "AI can readily
+automate 100% of cognitive tasks", tasks in the general economy, conditional on 100% before 2100: 2.9 years.
+Place: summary page, section Monte Carlo, second table; Part 2, p. 52; the abstract rounds it to 3.
+MATCH RULE: our pooled median rounds to 2.9 (2.85 up to 2.95). The simulation error of our median is reported beside it. A result outside
+that range is a miss, also when it is within the simulation error of the published 10,000 runs; that is then said separately.
+
+INPUTS
+- P: takeoffspeeds.com/reports.html, linked by the report as the list of parameter values and of rank correlations (saved copy):
+  conservative / best-guess / aggressive values of the 67 parameters (first Monte Carlo), the matrix of rank correlations, the input values of the nine scenarios.
+- D: Google Sheet 1r-W... (parameters; linked in Part 1, p. 80), tab "Ajeya distribution of automatio": cumulative distribution of AGI training
+  requirements (log10 FLOP). It equals sheet 15o3..., tab "p(AGI training FLOP<=X)", up to its maximum of 0.96.
+- A: Google Sheet 15o3... (alternative distribution), tab "aggr p(AGI training FLOP<=X)": second Monte Carlo.
+- C: Google Sheet 1gBe... (Part 1, p. 82): shape of the curve of training requirements.
+- S: Google Sheet 1NSG... (Part 1, p. 76 and 80), the old spreadsheet version of the model: read for the equations, not run.
+- Definitions of parameters: sheet P2 = 1r-W..., tab Parameters, column Meaning and Justification.
+
+THE MODEL (t in years, step dt = 0.1, 2022.0 to 2100.0, explicit steps: stocks at t+dt use flows at t; N = 100 cognitive tasks of equal weight)
+1. Labour L = population x exp(g_L t). TFP = exp(g_A t). TFP multiplies all three production functions (description page: each takes TFP).
+   (0.18 + 0.01 + 0.01 gives the 20% growth of software inputs that the parameter sheet states.)
+2. Capital K = 1 at start; K(t+dt) = K + s Y dt with s constant so that the first growth rate is the initial capital growth (form of S, column I).
+3. Fractions (capital, labour, compute to hardware R&D; labour, compute to software R&D; GWP to compute; compute to the largest training run) grow by
+   exp(g dt), capped at their maximum; the wake-up rates replace the first ones from the step after the fraction of goods tasks automated reaches the
+   trigger, and for good (S, column B).
+   Before wake-up the training fraction stops growing once training fraction x GWP fraction x GWP reaches the money threshold (this product is 10 million
+   dollars in 2022, as in the parameter sheet, cells M30-M31).
+   Start values: GWP fraction = hardware production / (GWP x FLOP/year/$); training fraction = largest run / stock of FLOP/year (cell L30).
+4. Stock of compute (FLOP/year) = ratio x yearly production at start; dH = GWP x fraction x buyable FLOP/year/$ - depreciation x stock.
+   Effective compute = stock x software. Largest run = training fraction x effective compute x 1 year.
+   Compute for goods = 1 - hardware R&D - software R&D - training. Labour for goods = 1 - both R&D. Capital for goods = 1 - hardware R&D.
+5. Hardware FLOP/$ and software: d ln H = (r / lambda) x damp x d ln Q; Q = cumulative sum of (R&D input)^lambda; Q at start = I0^lambda / (ratio x lambda);
+   (S, cells AD6, Y51, AK8, AH51; Part 1, p. 77). damp = (log ceiling - log level) / (log ceiling - log level at start), level never above the ceiling (Part 1, p. 78).
+   The penalty lambda is applied to the output of the CES (parameter sheet, "the outputs ... get raised to this penalty"); Part 1, p. 79 puts it on
+   each input inside the CES: run as a sensitivity.
+   Buyable H at t = H of t - delay (linear in logs). H before 2022 is carried back at the model's own first growth rate r x ratio; the buyable H of 2022 is the input value.
+6. Production: Y = TFP x [a K^rho + (1-a) Cog^rho]^(1/rho). Cog = [b0 C0^psi + sum_i b1 T_i^psi]^(1/psi). a, b0, b1 from the initial shares with no task automated (description page, appendix A).
+   Hardware R&D: the same with its own shares and rho. Software R&D: CES of E^0.4 and Cog with the experiment share and rho; E = whole stock of physical FLOP
+   (Part 1, p. 58: "proportional to the amount of available physical FLOP"); compute for software R&D only is run as a sensitivity. TFP multiplies the input.
+7. Requirements of task i = curve at i/N. Curve: log10 FLOP linear between 0, 5, 10, 20, 50, 100%, with segments in the proportions 1 : 1 : 1.5 : 3 : 4 (sheet C), scaled so that
+   20% to 100% is the FLOP gap. R&D: the same curve divided by the goods-vs-R&D ratio. Runtime: the same shape with the runtime gap and ratio. FLOP/s x 31,536,000 = FLOP/year.
+8. With the trade-off N: runtime of task i = R_i (T_i/T')^N, T' the largest run. Possible only if T_i/T' <= maximum trade-off; the gain from T' > T_i is held at the same
+   maximum (Part 2, p. 43 and 49: "in either direction"). Without trade-off (value 0 or less): R_i if T' >= T_i, else impossible.
+9. Allocation (form of S, columns GO to KG): automated tasks are done by compute, with compute spread so that its marginal product is equal over them and over task 0;
+   labour is spread evenly over the others. Task k (k = 1..N, from the easiest) is automated if it is possible and if the output that compute would give on it, with
+   tasks 1..k automated, is at least L/(N-k+1). Fraction automated = number of tasks / N, for the largest such k.
+   This is also the glossary of the report: capable enough, and enough copies to replace every human doing the tasks.
+   R&D fraction: the hardware R&D pool. Milestones: first step at which the fraction reaches 0.2 and 1.
+MONTE CARLO
+- 5 batches of 10,000 draws, numpy default_rng, seeds 320, 321, 322, 323, 324. Main number = pooled median. Error = bootstrap over runs, and the spread over the 5 batches.
+- Each parameter with three values: half the weight log-uniform between conservative and best guess, half between best guess and aggressive (absolute value for negative parameters).
+- Correlations: normal copula, Pearson = 2 sin(pi rho / 6), negative eigenvalues set to 0. The sign of the printed matrix is read in the direction conservative to aggressive, not in the
+  raw value, because only so it agrees with the text (Part 2, p. 51): high AGI requirements go with a high software ceiling (printed -1.0), a high cap on the trade-off
+  (-0.6), an easier R&D (-0.6), a large FLOP gap (+0.4), slow growth of investment (+0.4).
+- AGI training requirements: inverse of the cumulative distribution D at 1-u.
+- Resampling: the AGI training requirement is kept and the others are drawn again, conditional on it, until in 2022 at most 1% of goods tasks and at most 5% of R&D
+  tasks are automated. After 200 rounds the draw is left out and counted.
+- Condition: 100% automation of goods tasks by 2100.0.
+SECOND MONTE CARLO (check): distribution A and the parameter values printed for it (they differ in three runtime parameters). Target 1.7.
+
+CHECKS THAT COME FIRST: the nine scenarios of the reports page, with the inputs printed there. Target of the best guess at 1e36: 5.0 years, 100% in 2044.2.
+A scenario passes when our duration is within 4% or within one step (0.1) of the printed one.
+IF THE SCENARIOS MISS: a programming error against this text is corrected and noted. A choice above is not changed to come closer; diagnostics are marked as such.
+TESTS THAT MUST FAIL (must move the median outside 2.85 to 2.95): FLOP gap at its best guess and no resampling; matrix read in raw values; no trade-off; AI automation has no effect on the model
+(tasks counted, never done by compute).
+SENSITIVITIES (reported, never swapped in): dt 0.05; N = 40 and 200; lambda inside the CES; experiments on software R&D compute; no TFP in R&D.
+Clock: Fri Dec 25 12:38:30 PST 2026
+dated line, Fri Dec 25 12:39:59 PST 2026: the page prints '(disabled)' for the two trade-off parameters in the nine scenarios; read as no trade-off.
+dated amendment, Fri Dec 25 12:43:10 PST 2026, BEFORE ANY MONTE CARLO TAKEOFF RESULT WAS SEEN (only draws of the parameters had been made):
+  The report prints what its resampling does to the inputs: the median FLOP gap falls from 4 to 3.3 orders of magnitude (summary page), "~3.5" in Part 2, p. 53.
+  With the frozen reading of the rule (tasks automated in 2022, enough training AND enough runtime compute) 20,000 draws give 3.74. Two other readings were tried on the same draws:
+  training compute only, no trade-off: 3.59; training compute with the full trade-off: 3.42. Part 2, p. 52 says that the resampling lowers the cap on the trade-off, so the trade-off is part of the rule.
+  READING B, used for the main number: resample until in 2022 at most 1% of goods tasks and at most 5% of R&D tasks have a training requirement (divided by the maximum trade-off) within the
+  largest training run. READING A (the frozen one) is run on the same number of draws and reported beside it. The choice rests on the printed gap, not on a takeoff time.
+  Also disclosed: the project's wiki page, read before the freeze, quotes a few lines of the implementers' repository (the limits of the resampling rule: 0 for goods and 5% for R&D; the names of the
+  metrics; the default number of runs). The limit of 0 was not used: we use the 1% that the report prints.
