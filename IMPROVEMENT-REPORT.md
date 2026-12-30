@@ -5,8 +5,8 @@
 | Study | What a compute-centric framework says about AI takeoff speeds |
 | Author | Tom Davidson, 2023 |
 | Version used | Report of 27 June 2023, summary page and Parts 1 to 3, https://coefficientgiving.org/?p=14504 , with the results page https://takeoffspeeds.com/reports.html |
-| Census score before | 4 of 7: code not published. The report posts its input sheets and an old spreadsheet version of the model, and says to ask Epoch for the code of the Monte Carlo runs |
-| Census score after | 5 of 7: code written by the census project runs from the posted inputs, and the main number does not come out; mark "our code" |
+| Census score before | 3 of 6: code not published. The report posts its input sheets and an old spreadsheet version of the model, and says to ask Epoch for the code of the Monte Carlo runs |
+| Census score after | 4 of 6: code written by the census project runs from the posted inputs, and the main number does not come out; mark "our code" |
 | Date | 25 December 2026 |
 | Done by | Claude Opus 5.6 (search, code, checks, report, and a second check by a separate agent), under the census project's improvement protocol |
 | Cost | 5.83 dollars at API list prices: 3.38 for the searches, the code and its checks and 2.45 for the second check and this repository |
